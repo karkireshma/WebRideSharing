@@ -1,0 +1,251 @@
+﻿@{
+    ViewData["Title"] = "Register";
+    Layout = null; 
+}
+
+@model WebRideSharing.Models.User
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebRideSharing</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, rgba(252, 231, 243, 0.7) 0%, rgba(243, 232, 255, 0.7) 100%),
+                        url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+         .register-card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 480px;
+            padding: 40px 35px;
+        }
+
+        .brand-icon-box {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ec4899, #d946ef);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px auto;
+            box-shadow: 0 8px 18px rgba(236, 72, 153, 0.3);
+        }
+
+        .register-title {
+            color: #831843;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+        }
+
+        .register-subtitle {
+            color: #6b7280;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #831843;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            display: block;
+            text-align: left;
+        }
+
+        .form-group-item {
+            margin-bottom: 18px;
+        }
+
+        .input-group {
+            width: 100% !important;
+            display: flex !important;
+        }
+
+        .input-group-text {
+            background-color: #fdf2f8;
+            border: 1.5px solid #fbcfe8;
+            border-right: none;
+            color: #ec4899;
+            padding: 12px 16px;
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+
+        .form-control, .form-select {
+            border: 1.5px solid #fbcfe8;
+            background-color: #fff5f7;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            color: #374151;
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+            width: 100%;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #ec4899;
+            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.15);
+            background-color: #ffffff;
+            outline: none;
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, #ec4899, #d946ef);
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(236, 72, 153, 0.25);
+        }
+
+        .btn-register:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.35);
+        }
+
+        .login-link {
+            color: #be185d;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-card text-center">
+    <div class="brand-icon-box">
+        <i class="fa-solid fa-car-side fa-xl"></i>
+    </div>
+    <h2 class="register-title">Create Account</h2>
+    <p class="register-subtitle">Join WebRideSharing today</p>
+
+    <form asp-controller="Account" asp-action="Register" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group-item">
+            <label class="form-label">FULL NAME</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+                <input type="text" name="Name" class="form-control" placeholder="Enter your name" required />
+            </div>
+        </div>
+
+        <div class="form-group-item">
+            <label class="form-label">EMAIL ADDRESS</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+                <input type="email" name="Email" class="form-control" placeholder="example@email.com" required />
+            </div>
+        </div>
+
+        <div class="form-group-item">
+            <label class="form-label">PHONE NUMBER</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+                <input type="text" name="PhoneNumber" class="form-control" placeholder="98XXXXXXXX" required />
+            </div>
+        </div>
+
+        <div class="form-group-item">
+            <label class="form-label">PASSWORD</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                <input type="password" name="Password" class="form-control" placeholder="Create a password" required />
+            </div>
+        </div>
+
+        <div class="form-group-item">
+            <label class="form-label">REGISTER AS</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fa-solid fa-id-badge"></i></span>
+                <select id="roleSelect" name="Role" class="form-select" required onchange="toggleDriverFields()">
+                    <option value="Rider">Rider</option>
+                    <option value="Driver">Driver</option>
+                </select>
+            </div>
+        </div>
+        <div id="driverFields" style="display: none;">
+            <div class="form-group-item">
+                <label class="form-label">VEHICLE MODEL</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fa-solid fa-car"></i></span>
+                    <input type="text" name="VehicleModel" class="form-control" placeholder="e.g. Swift" />
+                </div>
+            </div>
+
+            <div class="form-group-item">
+                <label class="form-label">VEHICLE NUMBER</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fa-solid fa-closed-captioning"></i></span>
+                    <input type="text" name="VehicleNumber" class="form-control" placeholder="e.g. Ba 2 Pa 1234" />
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-register">
+            <i class="fa-solid fa-user-check me-2"></i>Register
+        </button>
+    </form>
+
+    <div class="mt-4 pt-2">
+        <span class="text-muted small">Already have an account?</span>
+        <a href="@Url.Action("Login", "Account")" class="login-link small ms-1">Login here</a>
+    </div>
+</div>
+
+<script>
+    function toggleDriverFields() {
+        var role = document.getElementById("roleSelect").value;
+        var driverFields = document.getElementById("driverFields");
+        
+        if (role === "Driver") {
+            driverFields.style.display = "block";
+        } else {
+            driverFields.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
